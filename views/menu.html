@@ -1,0 +1,64 @@
+<div class="row">
+    <div class="col-md-12">
+        <h1 class="text-mystic text-center">Our Menu</h1>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="panel panel-default mystic-card">
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="sr-only" for="search">Search</label>
+                            <input type="text" class="form-control" id="search" ng-model="searchQuery" 
+                                   placeholder="Search food items..." ng-change="filterFoodItems()">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <select class="form-control" ng-model="selectedCategory" ng-change="filterFoodItems()">
+                                <option value="all">All Categories</option>
+                                <option ng-repeat="category in categories" value="{{ category.value }}">
+                                    {{ category.name }} ({{ category.count }})
+                                </option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div ng-repeat="item in foodItems" class="col-md-4 col-sm-6 mb-4">
+        <div class="panel panel-default food-card food-item-mystic">
+            <div class="panel-body text-center">
+                <div class="food-image-container" ng-class="'category-' + item.category" style="height: 200px; overflow: hidden; margin-bottom: 15px; border-radius: 10px; position: relative;">
+                    <img ng-src="{{ item.image }}" alt="{{ item.name }}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size: 80px; filter: drop-shadow(3px 3px 6px rgba(0,0,0,0.4));\'>' + item.icon + '</span>'">
+                    <div ng-if="item.category === 'kashi-special'" class="category-kashi-special-overlay">🕉️</div>
+                    <div ng-if="item.category === 'street-food'" class="category-street-food-overlay">🍲</div>
+                </div>
+                <h3 class="text-mystic">{{ item.name }}</h3>
+                <p class="text-muted">{{ item.description }}</p>
+                <div ng-if="item.isMostLoved" class="badge-mystic" style="background: linear-gradient(135deg, #FF6B35, #F7931E); color: white; margin-bottom: 10px;">
+                    Most Loved
+                </div>
+                <div ng-if="item.isMostIconic" class="badge-mystic" style="background: linear-gradient(135deg, #8B4513, #A0522D); color: white; margin-bottom: 10px;">
+                    Most Iconic
+                </div>
+                <div class="price-mystic">{{ item.price.toFixed(2) }}</div>
+                <a href="#!/food/{{ item.id }}" class="btn btn-mystic">View Details</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div ng-if="foodItems.length === 0" class="row">
+    <div class="col-md-12 text-center">
+        <h3>No food items found</h3>
+        <p>Try adjusting your search or filter criteria</p>
+    </div>
+</div>

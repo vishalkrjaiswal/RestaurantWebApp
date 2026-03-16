@@ -1,0 +1,106 @@
+<div class="row">
+    <div class="col-md-12">
+        <h1 class="text-mystic text-center">About Spice Garden</h1>
+        <div class="text-center lead">🕉️ Where Kashi's Sacred Flavors Come Alive 🌿</div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="panel panel-default mystic-card">
+            <div class="panel-body">
+                <p class="lead text-mystic">{{ restaurantInfo.description }}</p>
+                <p>Established in {{ restaurantInfo.established }}, we have been serving our community with passion and dedication.</p>
+                
+                <h3 class="text-mystic">Our Mission</h3>
+                <p>{{ restaurantInfo.mission }}</p>
+                
+                <h3 class="text-mystic">Our Values</h3>
+                <div class="row">
+                    <div ng-repeat="value in restaurantInfo.values" class="col-md-2 col-sm-4 text-center">
+                        <div class="panel panel-default mystic-card">
+                            <div class="panel-body">
+                                <div class="category-pill" style="background: linear-gradient(135deg, #FF6B35, #F7931E); color: white;">
+                                    {{ value }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row" style="margin-top: 40px;">
+    <div class="col-md-12">
+        <div class="panel panel-default mystic-card">
+            <div class="card-header-mystic">
+                <h2 class="text-center">{{ kashiPhilosophy.title }}</h2>
+            </div>
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="text-center">
+                            <div class="floating-element floating-lotus" style="position: relative; margin: 20px auto;"></div>
+                            <h4 class="text-mystic">Divine Essence</h4>
+                            <p>{{ kashiPhilosophy.essence }}</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center">
+                            <div class="floating-element floating-leaf" style="position: relative; margin: 20px auto;"></div>
+                            <h4 class="text-mystic">Sacred Experience</h4>
+                            <p>{{ kashiPhilosophy.experience }}</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center">
+                            <div class="floating-element floating-lotus" style="position: relative; margin: 20px auto;"></div>
+                            <h4 class="text-mystic">Eternal Promise</h4>
+                            <p>{{ kashiPhilosophy.promise }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row" style="margin-top: 40px;">
+    <div class="col-md-12">
+        <h2 class="text-center text-mystic mb-4">Our Culinary Team</h2>
+    </div>
+</div>
+
+<div class="row">
+    <div ng-repeat="member in team" class="col-md-4 col-sm-6 mb-4">
+        <div class="panel panel-default mystic-card">
+            <div class="panel-body text-center">
+                <div class="food-icon-container ui-shape-circle ui-bg-animated ui-pattern-dots" style="height: 120px; width: 120px; margin: 0 auto 15px; background: linear-gradient(135deg, #667eea, #764ba2);">
+                    <span style="font-size: 60px; filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.4));">👨‍🍳</span>
+                </div>
+                <h4>{{ member.name }}</h4>
+                <p class="text-muted"><em>{{ member.position }}</em></p>
+                <p class="small">{{ member.experience }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h3>Our Story</h3>
+            </div>
+            <div class="panel-body">
+                <p>FoodHub Restaurant started as a small family-owned establishment with a simple goal: to serve delicious, high-quality food that brings people together. Over the years, we've grown while maintaining our commitment to excellence and customer satisfaction.</p>
+                
+                <p>We source our ingredients from local farms and trusted suppliers to ensure freshness and quality in every dish we serve. Our chefs are passionate about creating innovative recipes while honoring traditional cooking techniques.</p>
+                
+                <p>Whether you're dining in, taking out, or ordering delivery, we strive to provide an exceptional experience that keeps you coming back for more.</p>
+            </div>
+        </div>
+    </div>
+</div>
